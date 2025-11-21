@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Signaler Absence</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f0f2f5; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .card-form { width: 100%; max-width: 500px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: none; }
+        .card-header { background: #fd7e14; color: white; border-radius: 15px 15px 0 0 !important; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card card-form">
+    <div class="card-header text-center">
+        <h4 class="m-0"><i class="fas fa-calendar-times me-2"></i>Signaler une Absence</h4>
+        <small class="opacity-75" th:text="'Pour : ' + ${etudiant.nom} + ' ' + ${etudiant.prenom}"></small>
+    </div>
+    <div class="card-body p-4">
+        <form th:action="@{/absences/save}" th:object="${absence}" method="post">
+
+            <input type="hidden" th:field="*{etudiant}" />
+
+            <div class="mb-3">
+                <label for="date" class="form-label fw-bold text-secondary">Date de l'absence</label>
+                <input type="date" class="form-control" id="date" th:field="*{dateAbsence}" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="motif" class="form-label fw-bold text-secondary">Motif (Optionnel)</label>
+                <textarea class="form-control" id="motif" th:field="*{motif}" rows="3" placeholder="Ex: Maladie, RDV Médical..."></textarea>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-warning text-white btn-lg">
+                    <i class="fas fa-check-circle me-2"></i>Valider l'absence
+                </button>
+                <a th:href="@{/etudiants}" class="btn btn-light text-muted">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

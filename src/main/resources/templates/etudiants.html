@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion École Maternelle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .table-hover tbody tr:hover { background-color: #f1f3f5; }
+        .badge-absence { font-size: 0.85em; margin-right: 5px; margin-bottom: 5px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-primary mb-4 shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-school me-2"></i> École Maternelle Manager
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold"><i class="fas fa-users me-2"></i>Liste des Étudiants</h2>
+        <a th:href="@{/etudiants/new}" class="btn btn-success rounded-pill px-4 shadow-sm">
+            <i class="fas fa-plus me-2"></i>Nouvel Étudiant
+        </a>
+    </div>
+
+    <div class="card p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Prénom</th>
+                    <th scope="col">Groupe</th>
+                    <th scope="col">Historique Absences</th>
+                    <th scope="col" class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${etudiants}">
+                    <td class="text-muted" th:text="${e.id}">1</td>
+                    <td class="fw-bold" th:text="${e.nom}">Nom</td>
+                    <td th:text="${e.prenom}">Prénom</td>
+                    <td><span class="badge bg-info text-dark" th:text="${e.groupe}">Groupe</span></td>
+                    <td>
+                        <div th:if="${#lists.isEmpty(e.absences)}" class="text-muted small">
+                            <i class="fas fa-check-circle text-success"></i> Aucune absence
+                        </div>
+                        <div th:unless="${#lists.isEmpty(e.absences)}">
+                                <span th:each="a : ${e.absences}" class="badge bg-danger badge-absence"
+                                      th:title="${a.motif}">
+                                    <i class="far fa-calendar-alt"></i>
+                                    <span th:text="${a.dateAbsence}"></span>
+                                </span>
+                        </div>
+                    </td>
+                    <td class="text-end">
+                        <a th:href="@{/absences/new/{id}(id=${e.id})}" class="btn btn-outline-warning btn-sm me-1" title="Signaler une absence">
+                            <i class="fas fa-user-clock"></i>
+                        </a>
+                        <a th:href="@{/etudiants/delete/{id}(id=${e.id})}" class="btn btn-outline-danger btn-sm"
+                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet étudiant ?');" title="Supprimer">
+                            <i class="fas fa-trash-alt"></i>
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${#lists.isEmpty(etudiants)}" class="text-center py-5 text-muted">
+            <i class="fas fa-inbox fa-3x mb-3"></i>
+            <p>Aucun étudiant enregistré pour le moment.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
